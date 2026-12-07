@@ -1,58 +1,5 @@
-export type Exercise = { id: string; name: string; hint: string }
-export type Day = { short: string; title: string; ex: Exercise[] }
+// How-to text for the starter library. Used only by scripts/gen-seed.ts.
 export type How = { muscles: string; steps: string[]; tip: string }
-
-export const SETS = 3
-export const TARGET_REPS = 12
-
-const e = (id: string, name: string, hint = ''): Exercise => ({ id, name, hint })
-
-export const DAYS: Day[] = [
-  { short: 'Sh/Arm', title: 'Shoulders & Arms', ex: [
-    e('d1-shoulder-press', 'Shoulder press', 'Machine or dumbbell'),
-    e('d1-lat-raise', 'Cable lateral raises'),
-    e('d1-front-raise', 'Cable front raises'),
-    e('d1-incline-curl', 'Incline dumbbell curl', 'Biceps long head'),
-    e('d1-dips', 'Dips', 'Weighted or assisted machine'),
-    e('d1-reverse-curl', 'Reverse-grip EZ bar curl', 'Biceps, brachialis, forearms'),
-  ]},
-  { short: 'Ch/Tri', title: 'Chest & Triceps', ex: [
-    e('d2-db-bench', 'Dumbbell bench press'),
-    e('d2-fly', 'Chest fly', 'Machine or cable'),
-    e('d2-incline-smith', 'Incline Smith machine press', 'Upper chest'),
-    e('d2-pushdown', 'Triceps pushdown', 'Lateral head'),
-    e('d2-overhead-ext', 'Overhead triceps extension', 'Long head'),
-    e('d2-reverse-pushdown', 'Reverse-grip single-arm pushdown', 'Medial head'),
-  ]},
-  { short: 'Bk/Bi', title: 'Back & Biceps', ex: [
-    e('d3-cable-row', 'Cable rows'),
-    e('d3-pulldown', 'Lat pulldowns'),
-    e('d3-reverse-pec', 'Reverse pec deck fly', 'Rear delts'),
-    e('d3-z-curl', 'Cable curl, Z bar'),
-    e('d3-rope-hammer', 'Rope hammer curls'),
-    e('d3-bayesian', 'Face-away curls', 'Bayesian'),
-  ]},
-  { short: 'Ch/Bk', title: 'Chest & Back', ex: [
-    e('d4-incline-db', 'Incline dumbbell bench'),
-    e('d4-fly', 'Chest fly'),
-    e('d4-machine-press', 'Machine chest press', 'Flat, heavy'),
-    e('d4-straight-arm', 'Straight-arm cable pulldown', 'Lats'),
-    e('d4-shrugs', 'Dumbbell shrugs', 'Upper traps'),
-    e('d4-back-ext', '45° back extension', 'Lower back, glutes'),
-  ]},
-  { short: 'Legs', title: 'Legs', ex: [
-    e('d5-leg-press', 'Leg press'),
-    e('d5-leg-curl', 'Seated leg curl'),
-    e('d5-calf', 'Horizontal calf raise'),
-    e('d5-adduction', 'Hip adduction'),
-    e('d5-abduction', 'Hip abduction'),
-    e('d5-leg-ext', 'Leg extension'),
-  ]},
-]
-
-export const EX_BY_ID: Record<string, Exercise> = Object.fromEntries(
-  DAYS.flatMap(d => d.ex).map(x => [x.id, x]),
-)
 
 const h = (muscles: string, steps: string[], tip: string): How => ({ muscles, steps, tip })
 

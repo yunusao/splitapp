@@ -1,37 +1,50 @@
-# Five-Day Split
+# Split
 
-A personal workout log for a five-day split, built as an installable PWA (React + TypeScript + Vite). Works offline, installs to your phone's home screen, and stores everything on the device.
+A workout log for any training split. People sign in with Google or Microsoft, log weight and reps for every set, and get told when to go heavier. Built with React + TypeScript + Vite, Supabase (auth + Postgres), and deployed as an installable PWA.
 
-## Features
-- 5 training days, 6 exercises each, 3 × 12 target
-- Log weight and reps for every set; the weight carries down to the next set after you log reps
-- Previous weight per exercise, updated automatically when you finish a workout
-- "Move up in weight" reminder when you hit 12 reps on all 3 sets
-- Info panel for each exercise: muscles worked, how to do it, a form tip, and a demo link
-- History of every finished workout, plus a progress chart per exercise
-- Export and restore a JSON backup
+**Status:** Phase 2 of 4 done (accounts, programs, exercise library). Next: Phase 3, logging upgrades.
 
-## Run locally
+## What works now
+- Google sign-in (Microsoft ready, hidden until configured), with every user's data private to them (Postgres row-level security)
+- First sign-in: pick a template (Push/Pull/Legs, Upper/Lower, Full Body, Five-Day Split) or start from scratch
+- Several programs per user: create, edit, duplicate, delete, and switch the active one
+- Program editor: days and exercises, sets, rep ranges, weight increments, reorder, move between days, swap
+- 740-exercise library with photos, muscle and equipment filters, and search; custom exercises
+- Log weight and reps per set. The weight carries down to the next set, and in-progress sets survive a reload.
+- "Last time" beside every exercise, with the suggested weight pre-filled as a hint
+- Move-up rule: hit the top of the rep range on every set, and the next session suggests the weight plus that exercise's increment
+- Exercise info (muscles, steps, tip, demo link) for every exercise
+- History, a progress chart per exercise, and lb/kg units
+- Import from the old single-user app, data export, and account deletion
+
+## Getting started
+See **[SETUP.md](SETUP.md)** for Supabase, Google, Microsoft and Vercel setup.
+
 ```bash
+cp .env.example .env.local   # add your Supabase URL + publishable key
 npm install
 npm run dev
 ```
 
-## Deploy (Vercel, free)
-1. Push this folder to a new GitHub repo.
-2. Go to vercel.com, choose **Add New → Project**, and import the repo.
-3. Vercel detects Vite automatically. Click **Deploy**.
+## Scripts
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Local dev server |
+| `npm run build` | Typecheck and production build |
+| `npm run test:db` | Runs the migrations in a local Postgres and checks the access rules |
+| `npm run gen:library` | Regenerates `0004_seed_library_full.sql` from Split's exercises + the free-exercise-db dataset |
 
-Netlify or Cloudflare Pages work the same way (build command `npm run build`, output folder `dist`).
+## Layout
+```
+supabase/migrations/   0001_init.sql · 0002_seed_library.sql · 0003_programs_and_library.sql · 0004_seed_library_full.sql
+scripts/               build-library.ts (library seed generator), data/free-exercise-db.json
+supabase/tests/        database tests
+src/lib/               supabase client, api, workout logic, templates, old-app import
+src/screens/           SignIn, TemplatePicker, Workout, History, Programs, ProgramEditor, ExercisePicker, CustomExerciseForm, Account
+```
 
-## Install on your phone
-- **iPhone (Safari):** open your Vercel URL, tap Share → **Add to Home Screen**.
-- **Android (Chrome):** open the URL, tap ⋮ → **Install app**.
+## Data model
+`profiles` · `exercises` (shared library + custom) · `programs` → `program_days` → `program_exercises` (sets, rep range, increment) · `workouts` → `workout_sets`. Every user-owned row has `owner_id`, and access rules limit each user to their own rows.
 
-It then opens full-screen from its own icon and works with no signal at the gym.
-
-## Where the data lives
-Everything is saved in the browser's local storage on that phone. Use **Backup → Export backup** now and then, and **Restore from backup** to move to a new phone.
-
-## Editing exercises
-Exercises and how-to text are in `src/data.ts`. Keep an exercise's `id` the same when renaming it so its history stays linked.
+## Credits
+Exercise photos and most instructions come from [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (public domain, Unlicense), pinned to one commit.
